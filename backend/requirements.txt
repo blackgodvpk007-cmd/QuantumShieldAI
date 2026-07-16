@@ -1,0 +1,18 @@
+# QuantumShieldAI — Backend Requirements
+# Member 3 (Backend Engineer)
+
+flask==3.0.3
+flask-cors==4.0.1
+joblib==1.4.2
+pandas==2.2.2
+scikit-learn==1.5.1
+numpy==1.26.4
+
+# Database requirements
+flask-sqlalchemy
+flask-migrate
+sqlalchemy
+python-dotenv
+
+# Optional: future dependency for MySQL
+pymysql
