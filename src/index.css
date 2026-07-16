@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0B1220;
+  --color-brand-primary: #2563EB;
+  --color-brand-success: #10B981;
+  --color-brand-warning: #F59E0B;
+  --color-brand-critical: #EF4444;
+  --color-brand-card: #1E293B;
+  --color-brand-card-translucent: rgba(30, 41, 59, 0.65);
+  --color-brand-border: rgba(51, 65, 85, 0.4);
+  --color-brand-glow: rgba(37, 99, 235, 0.15);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --animate-radar: radar 8s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-scan: scan 6s linear infinite;
+}
+
+@keyframes radar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.35);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--color-brand-card-translucent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-brand-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow {
+  background: var(--color-brand-card-translucent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.15);
+}
+
+.glow-text-primary {
+  text-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+}
+
+.glow-text-success {
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+.glow-text-critical {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+/* Base resets & custom scrollbar */
+body {
+  background-color: #0B1220;
+  color: #E2E8F0;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for premium dark feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Network Graph SVG animations */
+.glow-path {
+  filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.6));
+}
+
+.glow-path-critical {
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8));
+}
+
+.glow-path-success {
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.6));
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animated-dash {
+  stroke-dasharray: 8, 4;
+  animation: dash 2s linear infinite;
+}
+
+/* Custom Grid Matrix background */
+.matrix-bg {
+  background-image: 
+    linear-gradient(rgba(51, 65, 85, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 65, 85, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
